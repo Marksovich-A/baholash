@@ -5,7 +5,7 @@ function Homepage() {
   return (
     <>
     {items.map((item) => {
-      <Cards item = {item}/>
+      return <Cards key={item.id} item = {item}/>
     })}
     </>
   )
