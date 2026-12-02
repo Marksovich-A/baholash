@@ -1,7 +1,10 @@
+import { Routes, Route } from 'react-router-dom'
+
 //components
-import Homepage from './components/Homepage'
-import Header from './components/Header'
-import Footer from './components/Footer'
+import Layout from './components/layout/Layout'
+
+//pages
+import HomePage from './pages/HomePage'
 
 //style
 import './App.css'
@@ -9,15 +12,11 @@ import './App.css'
 function App() {
 
   return (
-    <div className='flex flex-col min-h-screen'>
-    <Header/>
-
-    <main className='flex-grow'>
-      <Homepage/> 
-    </main>
-
-    <Footer/>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+      </Route>
+    </Routes>
   )
 }
 

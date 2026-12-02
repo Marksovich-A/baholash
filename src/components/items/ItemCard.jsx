@@ -1,14 +1,17 @@
+import { Link } from "react-router-dom";
 
-
-function Cards({item}) {
+function ItemCard({item}) {
   console.log(item)
   const minPrice = Math.min(...item.variants.map(variant => variant.price))
   const rating = item.ratingCount > 0 
     ? (item.ratingSum / item.ratingCount).toFixed(1) 
     : 0;
 
+    const totalVotes = item.worthYes + item.worthNo
+    const totalWorthPrecent = totalVotes > 0 ? Math.round((item.worthYes / totalVotes) * 100) : 0
+
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group cursor-pointer">
+    <Link to={`/items/${item.id}`} className="bg-white rounded-2xl shadow-sm border border-slate-100 flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group cursor-pointer">
      
      {/* //rasm uchun */}
      <div className="w-full h-48 bg-slate-50 flex flex-col items-center justify-center text-slate-400 group-hover:bg-slate-100 transition-colors"> 
@@ -24,6 +27,14 @@ function Cards({item}) {
         <h3>{item.name}</h3>
         <p>{item.type}</p>
       </div>
+
+      {/* 3-QO'SHILGAN QISM: Foizni ekranga chiqarish */}
+      {totalWorthPrecent > 0 && (
+          <div className="mt-2 text-green-600 font-bold">
+              👍 {totalWorthPrecent}% arziydi
+          </div>
+      )}
+
       <br />
 
       <div className="flex justify-between">
@@ -38,8 +49,8 @@ function Cards({item}) {
         </span>
       </div>
      </div>
-    </div>
+    </Link>
   )
 }
 
-export default Cards
+export default ItemCard
