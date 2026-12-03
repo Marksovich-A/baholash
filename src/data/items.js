@@ -2,47 +2,125 @@ export const items = [
   {
     id: "item1",
     name: "Coca-Cola",
-    category: "soda", // Kategoriya qo'shildi
+    category: "soda",
     type: "Shirin va gazlangan",
-    ratingSum: 504, 
-    ratingCount: 120,
-    worthYes: 102, // 120 ning 85% i
-    worthNo: 18,   // 120 ning 15% i
     variants: [
-      // volume endi Number, packaging inglizcha kodda, isSparkling mantiqiy (boolean) qilib ajratildi
-      { id: "v1-1", packaging: "plastic", volume: 1.5, price: 12000, isSparkling: true },
-      { id: "v1-2", packaging: "glass", volume: 0.5, price: 8000, isSparkling: true },
-      { id: "v1-3", packaging: "can", volume: 0.33, price: 7000, isSparkling: true }
-    ]
+      { id: "v1-1", name: "Klassik", packaging: "plastic", volume: 1.5, price: 12000, isSparkling: true,
+        ratingSum: 258, ratingCount: 60, worthYes: 54, worthNo: 6 },
+      { id: "v1-2", name: "Klassik", packaging: "glass", volume: 0.5, price: 8000, isSparkling: true,
+        ratingSum: 147, ratingCount: 35, worthYes: 28, worthNo: 7 },
+      { id: "v1-3", name: "Klassik", packaging: "can", volume: 0.33, price: 7000, isSparkling: true,
+        ratingSum: 99, ratingCount: 25, worthYes: 20, worthNo: 5 },
+    ],
   },
   {
     id: "item2",
     name: "Fuzetea",
     category: "tea",
     type: "Sovuq choy",
-    ratingSum: 315, 
-    ratingCount: 70,
-    worthYes: 63, // 70 ning 90% i
-    worthNo: 7,
     variants: [
-      { id: "v2-1", flavor: "Shaftolili", packaging: "plastic", volume: 1.0, price: 9000, isSparkling: false },
-      { id: "v2-2", flavor: "Limon va yalpizli", packaging: "plastic", volume: 1.0, price: 9000, isSparkling: false },
-      { id: "v2-3", flavor: "Qulupnayli", packaging: "plastic", volume: 0.5, price: 5000, isSparkling: false }
-    ]
+      { id: "v2-1", name: "Shaftolili", packaging: "plastic", volume: 1.0, price: 9000, isSparkling: false,
+        ratingSum: 150, ratingCount: 32, worthYes: 30, worthNo: 2 },
+      { id: "v2-2", name: "Limon va yalpizli", packaging: "plastic", volume: 1.0, price: 9000, isSparkling: false,
+        ratingSum: 97, ratingCount: 22, worthYes: 19, worthNo: 3 },
+      { id: "v2-3", name: "Qulupnayli", packaging: "plastic", volume: 0.5, price: 5000, isSparkling: false,
+        ratingSum: 68, ratingCount: 16, worthYes: 14, worthNo: 2 },
+    ],
   },
   {
     id: "item3",
     name: "Hydrolife",
     category: "water",
     type: "Tabiiy mineral suv",
-    ratingSum: 408, 
-    ratingCount: 85,
-    worthYes: 80, // 85 ning ~94% i
-    worthNo: 5,
     variants: [
-      { id: "v3-1", packaging: "plastic", volume: 1.5, price: 3000, isSparkling: false },
-      { id: "v3-2", packaging: "plastic", volume: 1.5, price: 3000, isSparkling: true },
-      { id: "v3-3", packaging: "glass", volume: 0.5, price: 5000, isSparkling: false }
-    ]
-  }
+      { id: "v3-1", name: "Gazsiz", packaging: "plastic", volume: 1.5, price: 3000, isSparkling: false,
+        ratingSum: 220, ratingCount: 45, worthYes: 43, worthNo: 2 },
+      { id: "v3-2", name: "Gazli", packaging: "plastic", volume: 1.5, price: 3000, isSparkling: true,
+        ratingSum: 117, ratingCount: 25, worthYes: 23, worthNo: 2 },
+      { id: "v3-3", name: "Gazsiz", packaging: "glass", volume: 0.5, price: 5000, isSparkling: false,
+        ratingSum: 71, ratingCount: 15, worthYes: 14, worthNo: 1 },
+    ],
+  },
+  {
+    id: "item4",
+    name: "Family",
+    category: "water",
+    type: "Ichimlik suvi",
+    variants: [
+      { id: "v4-1", name: "Gazsiz", packaging: "plastic", volume: 1.5, price: 2500, isSparkling: false,
+        ratingSum: 91, ratingCount: 22, worthYes: 18, worthNo: 4 },
+      { id: "v4-2", name: "Gazsiz", packaging: "plastic", volume: 5.0, price: 6000, isSparkling: false,
+        ratingSum: 60, ratingCount: 15, worthYes: 12, worthNo: 3 },
+      { id: "v4-3", name: "Gazli", packaging: "plastic", volume: 1.0, price: 2000, isSparkling: true,
+        ratingSum: 29, ratingCount: 8, worthYes: 5, worthNo: 3 },
+    ],
+  },
+  {
+    id: "item5",
+    name: "Dena",
+    category: "juice",
+    type: "Tabiiy sharbat",
+    variants: [
+      { id: "v5-1", name: "Olmali", packaging: "paper", volume: 1.0, price: 14000, isSparkling: false,
+        ratingSum: 190, ratingCount: 40, worthYes: 37, worthNo: 3 },
+      { id: "v5-2", name: "Olchali", packaging: "paper", volume: 1.0, price: 14000, isSparkling: false,
+        ratingSum: 150, ratingCount: 32, worthYes: 30, worthNo: 2 },
+      { id: "v5-3", name: "Olmali", packaging: "glass", volume: 0.2, price: 4000, isSparkling: false,
+        ratingSum: 80, ratingCount: 18, worthYes: 15, worthNo: 3 },
+    ],
+  },
+  {
+    id: "item6",
+    name: "Pepsi",
+    category: "soda",
+    type: "Shirin va gazlangan",
+    variants: [
+      { id: "v6-1", name: "Klassik", packaging: "plastic", volume: 1.5, price: 11500, isSparkling: true,
+        ratingSum: 315, ratingCount: 70, worthYes: 57, worthNo: 13 },
+      { id: "v6-2", name: "Klassik", packaging: "glass", volume: 0.5, price: 7500, isSparkling: true,
+        ratingSum: 178, ratingCount: 40, worthYes: 32, worthNo: 8 },
+      { id: "v6-3", name: "Klassik", packaging: "can", volume: 0.33, price: 6500, isSparkling: true,
+        ratingSum: 127, ratingCount: 30, worthYes: 21, worthNo: 9 },
+    ],
+  },
+  {
+    id: "item7",
+    name: "Montella",
+    category: "water",
+    type: "Buloq suvi",
+    variants: [
+      { id: "v7-1", name: "Gazsiz", packaging: "plastic", volume: 1.5, price: 3500, isSparkling: false,
+        ratingSum: 180, ratingCount: 40, worthYes: 36, worthNo: 4 },
+      { id: "v7-2", name: "Gazsiz", packaging: "plastic", volume: 0.5, price: 2000, isSparkling: false,
+        ratingSum: 110, ratingCount: 25, worthYes: 22, worthNo: 3 },
+    ],
+  },
+  {
+    id: "item8",
+    name: "Maxi Tea",
+    category: "tea",
+    type: "Sovuq choy",
+    variants: [
+      { id: "v8-1", name: "Limonli", packaging: "plastic", volume: 1.2, price: 8000, isSparkling: false,
+        ratingSum: 140, ratingCount: 35, worthYes: 28, worthNo: 7 },
+      { id: "v8-2", name: "Qora choy shaftoli bilan", packaging: "plastic", volume: 0.5, price: 4500, isSparkling: false,
+        ratingSum: 70, ratingCount: 20, worthYes: 12, worthNo: 8 },
+    ],
+  },
+  {
+    id: "item9",
+    name: "Gorilla",
+    category: "energy",
+    type: "Energetik ichimlik",
+    variants: [
+      { id: "v9-1", name: "Original", packaging: "can", volume: 0.45, price: 9000, isSparkling: true,
+        ratingSum: 258, ratingCount: 60, worthYes: 45, worthNo: 15 },
+      { id: "v9-2", name: "Mango", packaging: "can", volume: 0.45, price: 10000, isSparkling: true,
+        ratingSum: 322, ratingCount: 70, worthYes: 63, worthNo: 7 },
+      { id: "v9-3", name: "Kiwi", packaging: "can", volume: 0.45, price: 10000, isSparkling: true,
+        ratingSum: 140, ratingCount: 40, worthYes: 20, worthNo: 20 },
+      { id: "v9-4", name: "Bug'doy", packaging: "plastic", volume: 1.0, price: 14000, isSparkling: true,
+        ratingSum: 0, ratingCount: 0, worthYes: 0, worthNo: 0 },
+    ],
+  },
 ];
