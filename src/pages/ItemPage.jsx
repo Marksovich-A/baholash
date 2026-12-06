@@ -1,9 +1,19 @@
 import { Link, useParams } from "react-router-dom";
 import { items } from "../data/items";
+import { useState } from "react";
+
+// compnent
+import VariantInfo from "../components/items/VariantInfo";
+import ItemActions from "../components/items/ItemActions";
+import Reviews from "../components/review/Reviews";
 
 function ItemPage() {
   const { itemId } = useParams();
   const item = items.find((el) => el.id === itemId);
+
+  const [selectedId, setSelectedId] = useState(null);
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [isModal, setIsModal] = useState(false);
 
   if (!item) {
     return (
@@ -15,6 +25,9 @@ function ItemPage() {
       </main>
     );
   }
+
+  const selected =
+    item.variants.find((v) => v.id === selectedId) ?? item.variants[0];
 
   return (
     <div className="p-4 pb-28">
@@ -47,17 +60,43 @@ function ItemPage() {
             <div className="grid grid-cols-2 gap-2.5">
               {item.variants.map((v) => {
                 return (
-                <button className="flex flex-col items-start gap-1.5 p-3 rounded-[20px] border-2 border-sky-100 bg-white/70 text-left" key={v.id}>
-                <span className="text-lg font-bold text-sky-950">{v.name}</span>
-                <span className="text-[13px] text-slate-500">{v.volume}L</span>
-                <span className="text-[13px] text-slate-500">{v.price}</span>
-              </button>
-                )
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => setSelectedId(v.id)}
+                    className={`flex flex-col items-start gap-1.5 p-3 rounded-[20px] border-2 text-left ${
+                      v.id === selected.id
+                        ? "border-sky-500 bg-white shadow-lg shadow-sky-500/20"
+                        : "border-sky-100 bg-white/70"
+                    }`}
+                  >
+                    <span className="text-lg font-bold text-sky-950">
+                      {v.name}
+                    </span>
+                    <span className="text-[13px] text-slate-500">
+                      {v.volume}L
+                    </span>
+                    <span className="text-[13px] text-slate-500">
+                      {v.price}
+                    </span>
+                  </button>
+                );
               })}
             </div>
           </div>
+
+          {/* VariantInnfo */}
+          <VariantInfo variant={selected} />
+          <ItemActions
+            isFavorite={isFavorite}
+            setIsModal={setIsModal}
+            onToggle={() => setIsFavorite(!isFavorite)}
+          />
         </div>
       </section>
+
+      {/* Modal izoh uchun  */}
+      {isModal && <Reviews setIsModal={setIsModal} item = {item} variants = {selected} />}
     </div>
   );
 }
