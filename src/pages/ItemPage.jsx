@@ -6,6 +6,10 @@ import { useState } from "react";
 import VariantInfo from "../components/items/VariantInfo";
 import ItemActions from "../components/items/ItemActions";
 import Reviews from "../components/review/Reviews";
+import Izohlars from "../components/items/Izohlars";
+
+//zutand
+import { useDataStore } from "../store/useDataStore";
 
 function ItemPage() {
   const { itemId } = useParams();
@@ -14,6 +18,9 @@ function ItemPage() {
   const [selectedId, setSelectedId] = useState(null);
   const [isFavorite, setIsFavorite] = useState(false);
   const [isModal, setIsModal] = useState(false);
+
+  //zustand
+  const { izohlar, isUser, toggleUser } = useDataStore()
 
   if (!item) {
     return (
@@ -28,6 +35,11 @@ function ItemPage() {
 
   const selected =
     item.variants.find((v) => v.id === selectedId) ?? item.variants[0];
+   
+    //komentraiyasga qaysi suv tanlanganligini idsini yuboramiz
+    // props qilvoramiz
+    const izoh = izohlar.filter((s) => selected.id === s.variantId)
+    console.log(izoh)
 
   return (
     <div className="p-4 pb-28">
@@ -94,6 +106,9 @@ function ItemPage() {
           />
         </div>
       </section>
+
+      {/* izohlar */}
+      {isUser && <Izohlars izoh={izoh} isUser={isUser} toggleUser={toggleUser} />}
 
       {/* Modal izoh uchun  */}
       {isModal && <Reviews setIsModal={setIsModal} item = {item} variants = {selected} />}

@@ -10,22 +10,26 @@ function Reviews({ setIsModal, item, variants }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if ((stars && text.trim() && worthPlus) || worthMinus) {
+      setIsModal(false);
+      console.log(text);
+      console.log(stars);
+      console.log(worthPlus);
+      console.log(worthMinus);
+    }
   };
 
   const plus = () => {
     setWorth("yes");
-    setWorthPlus(worthPlus + 1);
+    setWorthPlus(1);
+    setWorthMinus(0);
   };
 
   const minus = () => {
     setWorth("no");
-    setWorthMinus(worthMinus + 1);
+    setWorthMinus(1);
+    setWorthPlus(0);
   };
-
-  console.log(text);
-  console.log(stars);
-  console.log(worthPlus);
-  console.log(worthMinus);
 
   return (
     <div className="fixed inset-0 z-10 flex items-end justify-center bg-sky-950/70 md:items-center">
