@@ -35,7 +35,7 @@ function Reviews({ setIsModal, item, variants }) {
     <div className="fixed inset-0 z-10 flex items-end justify-center bg-sky-950/70 md:items-center">
       <div
         role="dialog"
-        className="w-full max-h-[92vh] overflow-y-auto p-6 rounded-t-[28px] bg-white md:max-w-130 md:rounded-[28px]"
+        className="w-full max-h-[92vh] overflow-y-auto p-6 rounded-t-[28px] bg-white md:max-w-130 md:rounded-[28px] md:p-8"
       >
         <h2 className="text-3xl font-bold text-sky-950">Izoh qoldirish</h2>
         <p className="text-sm text-slate-500">
@@ -82,7 +82,7 @@ function Reviews({ setIsModal, item, variants }) {
             </button>
           </div>
 
-          <div className="grid gap-2.5">
+          <div className="grid gap-2.5 md:grid-cols-2">
             <button className="min-h-13 rounded-full bg-sky-500 font-semibold text-white hover:bg-sky-600 active:scale-95">
               Yuborish
             </button>
@@ -95,7 +95,7 @@ function Reviews({ setIsModal, item, variants }) {
               Bekor qilish
             </button>
 
-            <p className="text-sm text-slate-500 text-center">
+            <p className="text-sm text-slate-500 text-center md:col-span-2">
               Har bir turga faqat bitta izoh qoldrish mumkin
             </p>
           </div>
