@@ -32,7 +32,7 @@ function sanaKorsat(iso) {
           Izohlar: {selected.name}
         </h2>
         <span className="text-sm font-semibold text-slate-500">
-          {izoh.length} ta izoh
+          {korsatiladigan.length} ta izoh
         </span>
       </div>
 

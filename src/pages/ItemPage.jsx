@@ -18,6 +18,10 @@ function ItemPage() {
   const [selectedId, setSelectedId] = useState(null);
   const [isFavorite, setIsFavorite] = useState(false);
   const [isModal, setIsModal] = useState(false);
+    const [mode, setMode] = useState("tur")
+
+   //zustand
+  const { izohlar, isUser, toggleUser } = useDataStore()
 
  if (!item) {
     return (
@@ -30,16 +34,12 @@ function ItemPage() {
     );
   }
 
-   //zustand
-  const { izohlar, isUser, toggleUser } = useDataStore()
-
    const selected =
     item.variants.find((v) => v.id === selectedId) ?? item.variants[0];
 
   // qaysi suvni korstaish uchun
   const variantIzohlar = izohlar.filter((s) => s.variantId === selected.id )
   const itemIzohlar = izohlar.filter((s) => s.itemId === item.id)
-  const [mode, setMode] = useState("tur")
   const korsatiladigan = mode === "tur" ? variantIzohlar : itemIzohlar
 
    
@@ -115,7 +115,7 @@ function ItemPage() {
       </section>
 
       {/* izohlar */}
-      {isUser && <Izohlars item = {item} korsatiladigan = {korsatiladigan} izoh={izoh} isUser={isUser} toggleUser={toggleUser} selected = {selected} setMode = {setMode}/>}
+      <Izohlars item = {item} korsatiladigan = {korsatiladigan} izoh={izoh} isUser={isUser} toggleUser={toggleUser} selected = {selected} setMode = {setMode}/>
 
       {/* Modal izoh uchun  */}
       {isModal && <Reviews setIsModal={setIsModal} item = {item} variants = {selected} />}

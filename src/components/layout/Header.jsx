@@ -8,7 +8,7 @@ function Header() {
 
     <h2 className="text-xl font-bold text-black">Baholash</h2>
     {user && <div className="flex gap-4 items-center">
-        <h3 className="bold">User Name</h3>
+        <h3 className="font-bold">User Name</h3>
         <img src="https://picsum.photos/200/300?grayscale" alt="" className="w-[50px] h-[50px] rounded-3xl object-cover"/>
         </div>}
 

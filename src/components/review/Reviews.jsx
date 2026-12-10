@@ -4,31 +4,24 @@ import StarInput from "./StarInput";
 function Reviews({ setIsModal, item, variants }) {
   const [stars, setStars] = useState(0);
   const [text, setText] = useState("");
-  const [worthMinus, setWorthMinus] = useState(0);
-  const [worthPlus, setWorthPlus] = useState(0);
   const [worth, setWorth] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if ((stars && text.trim() && worthPlus) || worthMinus) {
+    if (stars && text.trim() && worth !== null) {
       setIsModal(false);
       console.log(text);
       console.log(stars);
-      console.log(worthPlus);
-      console.log(worthMinus);
+      console.log(worth);
     }
   };
 
   const plus = () => {
     setWorth("yes");
-    setWorthPlus(1);
-    setWorthMinus(0);
   };
 
   const minus = () => {
     setWorth("no");
-    setWorthMinus(1);
-    setWorthPlus(0);
   };
 
   return (
