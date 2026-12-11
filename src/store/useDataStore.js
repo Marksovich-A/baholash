@@ -8,4 +8,7 @@ export const useDataStore = create((set) => ({
 
   isUser: true,
   toggleUser: () => set((state) => ({ isUser: !state.isUser })),
+
+  query: "",
+  setQuery: (value) => set({query: value}),
 }))

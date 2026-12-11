@@ -3,8 +3,15 @@ import { Link } from "react-router-dom";
 function ItemCard({item}) {
   console.log(item)
   const minPrice = Math.min(...item.variants.map(variant => variant.price))
-  const rating = item.ratingCount > 0 
-    ? (item.ratingSum / item.ratingCount).toFixed(1) 
+
+   const ratingCount = item.variants.reduce((sum, v) => sum + v.ratingCount, 0)
+  const ratingSum = item.variants.reduce((sum, v) => sum + v.ratingSum, 0)
+  const worthYes = item.variants.reduce((sum, v) => sum + v.worthYes, 0)
+  const worthNo = item.variants.reduce((sum, v) => sum + v.worthNo, 0)
+
+
+  const rating = ratingCount > 0 
+    ? (ratingSum / ratingCount).toFixed(1) 
     : 0;
 
     const totalVotes = item.worthYes + item.worthNo
