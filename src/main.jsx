@@ -6,6 +6,8 @@ import './index.css'
 import App from './App.jsx'
 import HomePage from './pages/HomePage'
 import ItemPage from './pages/ItemPage'
+import Login from './pages/Login.jsx'
+import SignUp from './pages/SignUp.jsx'
 
 const router = createBrowserRouter([
   {
@@ -23,6 +25,14 @@ const router = createBrowserRouter([
     // Ichki sahifa 
     path: "/items/:itemId", 
     element: <ItemPage /> 
+  },
+  {
+    path: "/login",
+    element: <Login/>
+  },
+  {
+    path: "/signup",
+    element: <SignUp/>
   }
 ]);
 

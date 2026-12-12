@@ -1,6 +1,7 @@
-
+﻿
 
 //zustand
+import { Link } from "react-router-dom";
 import { useDataStore } from "../../store/useDataStore";
 
 function Header() {
@@ -38,12 +39,12 @@ function Header() {
 
       {!user && (
         <div className="flex shrink-0 gap-2">
-          <button className="h-10.5 px-3.5 rounded-full bg-white border border-sky-200 text-sm font-semibold text-sky-950 transition hover:bg-sky-50 hover:border-sky-500 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:px-4.5">
+          <Link to="/signup" className="inline-flex items-center h-10.5 px-3.5 rounded-full bg-white border border-sky-200 text-sm font-semibold text-sky-950 transition hover:bg-sky-50 hover:border-sky-500 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:px-4.5">
             SignIn
-          </button>
-          <button className="h-10.5 px-3.5 rounded-full bg-sky-950 text-sm font-semibold text-white transition hover:bg-sky-900 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:px-4.5">
+          </Link>
+          <Link to = "/login" className="inline-flex items-center h-10.5 px-3.5 rounded-full bg-sky-950 text-sm font-semibold text-white transition hover:bg-sky-900 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:px-4.5">
             Login
-          </button>
+          </Link>
         </div>
       )}
     </div>
